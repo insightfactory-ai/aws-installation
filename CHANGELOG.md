@@ -141,6 +141,18 @@ and the health of the targets in it. The boundary only caps the role: the deploy
 role's own policy must grant both reads as well. An account whose access stack
 predates this change needs a stack update before an agent rollout can verify itself.
 
+`IFTerraformBoundary` also carries seven `transcribe` actions, because an agent
+application can transcribe speech from its tasks: `StartStreamTranscription` and
+`StartStreamTranscriptionWebSocket` to stream audio, and `CreateVocabulary`,
+`ListVocabularies`, `GetVocabulary`, `UpdateVocabulary` and `DeleteVocabulary` to keep
+the custom vocabularies it transcribes with. Streaming, create and list take no
+resource, so they are held to the region the stack is deployed in; the other three
+reach only vocabularies in this account and region. No other Transcribe action is
+allowed: no batch jobs, no S3-backed vocabulary files and no tagging. As with the load
+balancer reads, the boundary only caps the role, and the agent's task role grants
+these actions only when the agent turns Transcribe on. An account whose access stack
+predates this change needs a stack update before such an agent can transcribe.
+
 `glue` is there because each environment's catalog database and JDBC connections are
 created by the deployment, and a release deploys the platform's Glue jobs: so the role
 may create, read, update and delete Glue jobs as well.

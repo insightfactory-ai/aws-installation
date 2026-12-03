@@ -843,6 +843,26 @@ Resources:
               - elasticloadbalancing:DescribeTargetHealth
             Resource: '*'
 
+          # Only for an agent that transcribes speech: streaming, and its own custom
+          # vocabularies. Streaming, create and list take no resource, so the region
+          # holds them; the rest reach only vocabularies in this account and region.
+          - Effect: Allow
+            Action:
+              - transcribe:StartStreamTranscription
+              - transcribe:StartStreamTranscriptionWebSocket
+              - transcribe:CreateVocabulary
+              - transcribe:ListVocabularies
+            Resource: '*'
+            Condition:
+              StringEquals:
+                aws:RequestedRegion: !Ref AWS::Region
+          - Effect: Allow
+            Action:
+              - transcribe:GetVocabulary
+              - transcribe:UpdateVocabulary
+              - transcribe:DeleteVocabulary
+            Resource: !Sub 'arn:${AWS::Partition}:transcribe:${AWS::Region}:${AWS::AccountId}:vocabulary/*'
+
           # KMS is narrower on purpose. Key deletion and key-policy changes are
           # irreversible, and would reach a key you supplied rather than one we
           # created, so the ceiling covers only the operations the platform performs.
