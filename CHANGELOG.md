@@ -147,10 +147,13 @@ application can transcribe speech from its tasks: `StartStreamTranscription` and
 `ListVocabularies`, `GetVocabulary`, `UpdateVocabulary` and `DeleteVocabulary` to keep
 the custom vocabularies it transcribes with. Streaming, create and list take no
 resource, so they are held to the region the stack is deployed in; the other three
-reach only vocabularies in this account and region. No other Transcribe action is
-allowed: no batch jobs, no S3-backed vocabulary files and no tagging. As with the load
-balancer reads, the boundary only caps the role, and the agent's task role grants
-these actions only when the agent turns Transcribe on. An account whose access stack
+reach only vocabularies in this account and region named `<prefix>.<agent>.<name>`,
+the namespace the deployment gives each agent. No other Transcribe action is allowed:
+no batch transcription jobs and no tagging. As with the load balancer reads, the
+boundary only caps the role, and the agent's task role grants these actions only when
+the agent turns Transcribe on. That grant covers vocabularies created from an inline
+phrase list without tags; a vocabulary created from a file in S3 needs a read grant
+on that file as well, which the task role is not given. An account whose access stack
 predates this change needs a stack update before such an agent can transcribe.
 
 `glue` is there because each environment's catalog database and JDBC connections are
