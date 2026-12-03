@@ -843,10 +843,7 @@ Resources:
               - elasticloadbalancing:DescribeTargetHealth
             Resource: '*'
 
-          # Only for an agent that transcribes speech: streaming, and its own custom
-          # vocabularies. Streaming, create and list take no resource, so the region
-          # holds them; the rest reach only vocabularies named <prefix>.<agent>.<name>
-          # in this account and region.
+          # Agent tasks use Transcribe streaming and custom vocabularies.
           - Effect: Allow
             Action:
               - transcribe:StartStreamTranscription

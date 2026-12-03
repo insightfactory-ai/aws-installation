@@ -147,8 +147,9 @@ application can transcribe speech from its tasks: `StartStreamTranscription` and
 `ListVocabularies`, `GetVocabulary`, `UpdateVocabulary` and `DeleteVocabulary` to keep
 the custom vocabularies it transcribes with. Streaming, create and list take no
 resource, so they are held to the region the stack is deployed in; the other three
-reach only vocabularies in this account and region named `<prefix>.<agent>.<name>`,
-the namespace the deployment gives each agent. No other Transcribe action is allowed:
+reach only vocabularies in this account and region whose names match `?*.?*.*`, the
+shape of the `<prefix>.<agent>.<name>` namespace the deployment gives each agent; the
+task role's own policy holds each agent to its exact prefix. No other Transcribe action is allowed:
 no batch transcription jobs and no tagging. As with the load balancer reads, the
 boundary only caps the role, and the agent's task role grants these actions only when
 the agent turns Transcribe on. That grant covers vocabularies created from an inline
